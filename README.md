@@ -6,9 +6,11 @@ The field laptop runs YOLO26 Medium on an RTX 5070. Stock COCO weights do not kn
 
 ## Architectures
 
-Details: [docs/architecture.md](docs/architecture.md).
+Details: [docs/architecture.md](docs/architecture.md). Eraser file: [CaterKiller logical architecture](https://app.eraser.io/workspace/PJ5EWFqXoAcIox9KHwBN).
 
 ### Development
+
+![Development architecture](docs/architecture-dev.png)
 
 ```mermaid
 flowchart LR
@@ -23,6 +25,8 @@ flowchart LR
 Development is local. Docker runs training. MLflow stores every run. No AWS resource is required.
 
 ### Production, live map
+
+![Production architecture](docs/architecture-prod.png)
 
 ```mermaid
 flowchart LR
@@ -52,6 +56,8 @@ Manual review stays required. The first proof-of-concept train on oak procession
 | `docker/` | Training image and MLflow image |
 | `docker-compose.yml` | Local MLflow server and GPU training |
 | `docs/architecture.md` | Development and production architectures |
+| `docs/architecture-dev.png` | Eraser diagram of the development setup |
+| `docs/architecture-prod.png` | Eraser diagram of the production live map |
 | `docs/labeling.md` | Frontier-model proposals, then human correction |
 | `docs/capture/` | Video and telemetry protocol, from M11 |
 | `docs/data-structures.md` | Record layout at each step |

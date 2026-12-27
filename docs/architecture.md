@@ -2,7 +2,11 @@
 
 Two setups. Development stays on the laptop. Production keeps live detection on the laptop beside the drone, because the video link is the phone hotspot. EC2 and S3 are the planned store and the optional batch trainer, in `eu-north-1`. They are not created yet.
 
+Eraser file: [CaterKiller logical architecture](https://app.eraser.io/workspace/PJ5EWFqXoAcIox9KHwBN).
+
 ## Development
+
+![Development architecture](architecture-dev.png)
 
 ```mermaid
 flowchart LR
@@ -21,6 +25,8 @@ flowchart LR
 - Inference is offline, on images or a recorded video.
 
 ## Production, live map
+
+![Production architecture](architecture-prod.png)
 
 ```mermaid
 flowchart LR
