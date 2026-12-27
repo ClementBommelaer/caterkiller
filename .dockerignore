@@ -1,0 +1,11 @@
+.venv
+.git
+**/__pycache__
+**/*.pyc
+outputs
+data/datasets
+data/sessions
+models/*.pt
+mlruns
+.env
+.env.*

@@ -1,0 +1,9 @@
+# Install the CUDA build of PyTorch first. The RTX 5070 needs CUDA 12.8 or newer.
+# This machine was set up with:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+ultralytics>=8.4.0
+mlflow>=3.0
+opencv-python
+pandas
+numpy
+pillow

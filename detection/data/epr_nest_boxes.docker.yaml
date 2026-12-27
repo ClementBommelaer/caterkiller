@@ -1,0 +1,9 @@
+# Proof-of-concept dataset path inside the training container.
+# The host folder is mounted at /workspace/data by docker-compose.yml.
+
+path: /workspace/data/datasets/epr_nest_boxes
+train: train/images
+val: valid/images
+test: test/images
+names:
+  0: nest

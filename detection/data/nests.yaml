@@ -1,0 +1,11 @@
+# YOLO dataset layout expected by detection/train.py
+# Put images and labels here after export from a labeling tool.
+# Hold out whole nests or whole trees: frames of the same nest must not
+# appear in both train and val.
+
+path: ../../data/datasets/nests
+train: images/train
+val: images/val
+
+names:
+  0: nest

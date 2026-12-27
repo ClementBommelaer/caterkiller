@@ -1,0 +1,28 @@
+services:
+  mlflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-data:/mlflow
+
+  train:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    depends_on:
+      - mlflow
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_EXPERIMENT_NAME: caterkiller-nests
+    volumes:
+      - ./data:/workspace/data
+      - ./models:/workspace/models
+      - ./outputs:/workspace/outputs
+    gpus: all
+    command: ["python", "detection/train.py", "--data", "detection/data/epr_nest_boxes.docker.yaml", "--epochs", "20", "--device", "0", "--name", "yolo26m-docker"]
+
+volumes:
+  mlflow-data:
